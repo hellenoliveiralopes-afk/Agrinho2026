@@ -1,0 +1,311 @@
+/* ==================================================
+   DESIGN SYSTEM
+   ALTERE AS CORES PRINCIPAIS AQUI
+================================================== */
+
+:root {
+
+    --primary: #2e7d32;
+    --secondary: #81c784;
+
+    --bg: #f7faf7;
+    --text: #222;
+
+    --white: #ffffff;
+
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 32px;
+    --spacing-xl: 64px;
+
+    --radius: 12px;
+
+    --font-size-base: 16px;
+}
+
+/* ==================================================
+   ALTO CONTRASTE
+================================================== */
+
+body.high-contrast {
+
+    --primary: #ffff00;
+    --secondary: #ffffff;
+
+    --bg: #000000;
+    --text: #ffffff;
+}
+
+/* ==================================================
+   RESET
+================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    font-size:var(--font-size-base);
+    transition:.3s;
+}
+
+/* ==================================================
+   HEADER
+================================================== */
+
+.hero{
+
+    background:linear-gradient(
+        135deg,
+        var(--primary),
+        var(--secondary)
+    );
+
+    color:white;
+
+    padding:var(--spacing-xl)
+            var(--spacing-md);
+}
+
+.navbar{
+
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.controls{
+
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.controls button{
+
+    padding:10px 15px;
+    border:none;
+    border-radius:var(--radius);
+    cursor:pointer;
+}
+
+.hero-content{
+
+    margin-top:40px;
+}
+
+.hero-content h2{
+
+    font-size:2rem;
+    margin-bottom:15px;
+}
+
+/* ==================================================
+   SEÇÕES
+================================================== */
+
+.section{
+
+    padding:var(--spacing-xl)
+            var(--spacing-md);
+}
+
+.section h2{
+
+    text-align:center;
+    margin-bottom:30px;
+}
+
+/* ==================================================
+   BENEFÍCIOS
+   ALTERE O GRID AQUI
+================================================== */
+
+.benefits-grid{
+
+    display:grid;
+
+    grid-template-columns:1fr;
+
+    gap:20px;
+}
+
+.card{
+
+    background:var(--white);
+
+    border-radius:var(--radius);
+
+    padding:20px;
+
+    box-shadow:0 4px 12px rgba(0,0,0,.1);
+
+    transition:.3s;
+}
+
+.card:hover{
+
+    transform:translateY(-5px);
+}
+
+/* ==================================================
+   CARROSSEL
+================================================== */
+
+.carousel{
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+}
+
+.carousel-track{
+
+    width:100%;
+    max-width:800px;
+    overflow:hidden;
+}
+
+.slide{
+
+    display:none;
+    text-align:center;
+}
+
+.slide.active{
+
+    display:block;
+}
+
+.slide img{
+
+    width:100%;
+    border-radius:var(--radius);
+}
+
+.carousel-btn{
+
+    border:none;
+    background:var(--primary);
+    color:white;
+
+    padding:12px;
+
+    cursor:pointer;
+
+    border-radius:50%;
+}
+
+/* ==================================================
+   FAQ
+================================================== */
+
+.accordion-item{
+
+    margin-bottom:15px;
+}
+
+.accordion-header{
+
+    width:100%;
+
+    text-align:left;
+
+    background:var(--primary);
+
+    color:white;
+
+    border:none;
+
+    padding:15px;
+
+    cursor:pointer;
+
+    border-radius:var(--radius);
+}
+
+.accordion-content{
+
+    display:none;
+
+    padding:15px;
+
+    background:white;
+
+    border-radius:0 0 var(--radius) var(--radius);
+}
+
+.accordion-content.active{
+
+    display:block;
+}
+
+/* ==================================================
+   FOOTER
+================================================== */
+
+footer{
+
+    text-align:center;
+
+    padding:30px;
+
+    background:var(--primary);
+
+    color:white;
+}
+
+/* ==================================================
+   SCROLL REVEAL
+================================================== */
+
+.reveal{
+
+    opacity:0;
+
+    transform:translateY(40px);
+
+    transition:all .8s ease;
+}
+
+.reveal.visible{
+
+    opacity:1;
+
+    transform:translateY(0);
+}
+
+/* ==================================================
+   RESPONSIVIDADE
+================================================== */
+
+@media(min-width:768px){
+
+    .navbar{
+
+        flex-direction:row;
+
+        justify-content:space-between;
+
+        align-items:center;
+    }
+
+    /* ALTERE A QUANTIDADE DE COLUNAS AQUI */
+
+    .benefits-grid{
+
+        grid-template-columns:
+        repeat(3,1fr);
+    }
+
+}
